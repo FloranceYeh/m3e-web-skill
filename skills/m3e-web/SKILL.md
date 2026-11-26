@@ -27,8 +27,8 @@ Do not describe an M3E implementation detail as an official Google requirement. 
 ## Workflow
 
 1. Identify the target framework, package version, screen classes, and interaction requirements. If the project already has a stack, follow it.
-2. Choose a Material layout and component pattern before styling individual controls. Read `references/web-layout-and-accessibility.md` for responsive shells, panes, and interaction considerations.
-3. Use M3E Web Components by default. Use `@m3e/react` bindings in React projects when they fit the installed version; use `@m3e/web` directly in other frameworks. Keep framework-neutral guidance in semantic HTML, CSS, ARIA, and design tokens.
+2. Think in a component tree, like Flutter's widget composition: build each screen by composing reusable M3E components and layout primitives, with semantic HTML for content and structure. Prefer available M3E layout components (such as `content-pane`, `split-pane`, and `expansion-panel`) over hand-built CSS layouts; verify the installed version's API and responsive behavior. Read `references/web-layout-and-accessibility.md` for responsive shells, panes, and interaction considerations.
+3. Use M3E Web Components by default. Use `@m3e/react` bindings in React projects when they fit the installed version; use `@m3e/web` directly in other frameworks. Avoid custom CSS for layout or component appearance when an M3E component or token already meets the need. Add only the minimal CSS needed for gaps, sizing constraints, responsive behavior, or a pattern with no suitable M3E primitive, and keep it token-based and accessible.
 4. Apply semantic system color, typography, shape, elevation, and motion tokens. Prefer the M3E theme APIs and tokens supported by the installed version. Read `references/expressive-guidelines.md` for normative design guidance and `references/m3e-web-components.md` for library setup and component coverage.
 5. Preserve native keyboard behavior, focus visibility, reduced-motion preferences, contrast, and touch target requirements. Avoid replacing semantic controls with decorative custom elements.
 6. Validate the actual target breakpoints, theme modes, interaction states, keyboard flow, and reduced-motion mode. For an audit, use the checklists in the references.
@@ -91,6 +91,7 @@ This skill covers browser-based interfaces only: HTML, CSS, JavaScript/TypeScrip
 - Do not hide essential actions behind hover, omit labels from navigation without an accessible name, or use placeholder text as the only form label.
 - Do not stretch text-heavy content across wide windows or let fixed navigation obscure content.
 - Do not remove focus indicators, keyboard behavior, or reduced-motion support when customizing components.
+- Do not default to custom CSS Grid/Flex layouts or bespoke wrappers before checking for an M3E layout component; treat custom layout CSS as a deliberate fallback, not the starting point.
 
 ## Compliance Review
 

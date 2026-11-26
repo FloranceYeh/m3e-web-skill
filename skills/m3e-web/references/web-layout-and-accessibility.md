@@ -2,6 +2,12 @@
 
 Use responsive web layouts informed by Material's adaptive guidance. The exact breakpoint should follow the content and available M3E layout primitives; the values below are practical starting points for CSS, not a device taxonomy.
 
+## Component-Tree-First Layout
+
+Think of the screen as a tree of composable widgets, as in Flutter: app shell, navigation, panes, content groups, and controls should each be represented by an appropriate M3E component or semantic HTML element. Prefer M3E layout primitives such as `content-pane`, `split-pane`, `expansion-panel`, and `toolbar` where their documented behavior fits. In React, use the matching M3E bindings when available.
+
+Before writing layout CSS, check the installed M3E version for a suitable component and compose the page from those primitives. Use semantic HTML for meaningful structure and content; do not create a custom widget or generic wrapper merely to restyle an existing M3E component. Custom CSS Grid/Flex is a fallback when no suitable M3E primitive exists or when a small amount of host-app composition is needed. Keep fallback CSS minimal, responsive, token-based, and accessible.
+
 ## Responsive Structure
 
 Use content-driven breakpoints. A practical starting map is compact below 600 CSS px, medium from 600 to 839px, expanded from 840 to 1199px, large from 1200 to 1599px, and extra-large from 1600px. These are design reference points, not mandated device categories; adjust when navigation, panes, or content need a different transition. Prefer container queries for reusable components whose available width differs from the viewport.
@@ -34,8 +40,9 @@ Use tabs only to switch between related peer views. Use links for navigation and
 
 ## Layout Details
 
+- Prefer M3E layout components for panes, toolbars, and disclosure patterns; use CSS layout primitives only for gaps in the component library or host-app composition that the components do not cover.
 - Use a consistent spacing scale based on multiples of 4 CSS px; adapt margins and gutters to content density and window width.
-- Use CSS Grid or Flexbox for canonical feed, list-detail, and supporting-pane layouts.
+- For a feed, list-detail, or supporting-pane layout, first check whether an M3E layout component supports the required composition. Use CSS Grid or Flexbox only as a fallback when it does not.
 - Ensure flex/grid children that contain long content can shrink (`min-width: 0`) and wrap without horizontal overflow.
 - Keep sticky bars and bottom navigation clear of safe areas and the on-screen keyboard where relevant.
 - Avoid placing critical content or controls underneath fixed navigation or overlays.
@@ -43,7 +50,7 @@ Use tabs only to switch between related peer views. Use links for navigation and
 
 ## Canonical Layouts
 
-Start with the layout that matches the content model, then adapt it to available width.
+Start with the layout that matches the content model, then adapt it to available width using M3E primitives where they fit. The CSS examples below are fallback patterns for cases without a suitable M3E layout component; they are not the preferred default.
 
 ### Feed
 
