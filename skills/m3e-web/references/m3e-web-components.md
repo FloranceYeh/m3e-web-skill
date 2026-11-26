@@ -13,7 +13,7 @@ Read the package documentation before adding dependencies or copying imports. Ch
 
 ### Source and Version Notes
 
-The package/API examples in this reference were checked against M3E's public component and getting-started documentation on 2026-11-16. The hosted docs loaded `@m3e/web@2.12.1` in their examples at that time. This records the evidence behind the examples; it is not a minimum version or a claim that every current installation uses 2.12.1. For an implementation, resolve the installed package version from the lockfile and use its bundled CEM and package documentation.
+As of 2026-11-26, this reference uses the M3E repository's `main` branch version, `@m3e/web@2.13.7`, as its current baseline. The component inventory and examples are guidance, not a guarantee that every API is available in an application's installed release. Resolve the installed version from the project's lockfile and use its bundled CEM and package documentation for exact exports, attributes, events, slots, and behavior.
 
 Primary implementation references:
 
@@ -169,7 +169,7 @@ Use CEM/custom-data from the installed package version so suggestions match the 
 
 ## Component Discovery
 
-The repository documents a broad component set, including actions, app bars, buttons and button groups, FAB/FAB menu, cards, chips, dialogs, menus, form controls, date/time pickers, lists, navigation bar/menu/rail, search, segmented and split buttons, panes, tabs, tooltips, snackbars, progress/loading, skeletons, tree, and gesture-related components. This is a discovery list, not a guarantee that every component is stable or available in every package/version.
+Use `references/component-catalog.md` as the component-family inventory for `@m3e/web@2.13.7` (repository `main`, checked 2026-11-26). It includes recently omitted modules such as `carousel`, `drawer-container`, `shape`, `slide-group`, `stepper`, `swipe-reveal`, `textarea-autosize`, `option`, and `gestures`. The inventory is for discovery only; a module may be a helper or utility rather than a user-facing widget, and availability can differ by release.
 
 For each requested component:
 

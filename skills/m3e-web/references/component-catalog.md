@@ -4,21 +4,26 @@ Use this reference for design intent and component selection. The table maps com
 
 ## M3E Component Map
 
-| Category | Material pattern | M3E family to check | Design use |
-|---|---|---|---|
-| Actions | Filled, tonal, elevated, outlined, text buttons | `button`, `button-group`, `split-button` | Choose emphasis according to action importance; normally one highest-emphasis action per decision area. |
-| Actions | FAB, extended FAB, FAB menu | `fab`, `fab-menu` | A prominent, frequently used screen-level action; avoid duplicating primary actions. |
-| Actions | Icon button, segmented button | `icon-button`, `segmented-button` | Compact actions with accessible names; segmented buttons select among related options. |
-| Communication | Badge, progress, loading, snackbar, tooltip | `badge`, `progress-indicator`, `loading-indicator`, `snackbar`, `tooltip` | Communicate count, progress, completion feedback, or contextual help without obscuring the task. |
-| Containment | Card, divider, bottom sheet, dialog | `card`, `divider`, `bottom-sheet`, `dialog` | Group related content; use modal surfaces for focused tasks that interrupt the current flow. |
-| Input | Checkbox, radio, switch, slider, select, text field | `checkbox`, `radio-group`, `switch`, `slider`, `select`, `form-field` | Match the control to the value and selection model; provide visible labels and validation. |
-| Input | Chips, autocomplete, date/time picker | `chips`, `autocomplete`, `datepicker`, `date-input`, `calendar`, `timepicker` | Suggestions, filtering, tokens, and structured date/time input. Verify keyboard and locale behavior. |
-| Navigation | App bar, navigation bar, rail, drawer/menu, tabs, search | `app-bar`, `nav-bar`, `nav-rail`, `nav-menu`, `tabs`, `search` | Move among destinations or related peer views; see `navigation-patterns.md`. |
-| Data display | List, tree, breadcrumb, paginator, table of contents | `list`, `tree`, `breadcrumb`, `paginator`, `toc` | Present structured, navigable or paginated content. |
-| Layout | Content pane, split pane, toolbar, expansion panel | `content-pane`, `split-pane`, `toolbar`, `expansion-panel` | Adapt content regions and contextual actions to available space. |
-| Feedback / loading | Skeleton, callout, avatar | `skeleton`, `callout`, `avatar` | Loading placeholders, contextual messages, and identity. |
+This inventory was checked against the `@m3e/web` exports and component documentation on the repository's `main` branch on 2026-11-26 (package manifest version 2.13.7). It describes discoverable modules, not a promise that every API is stable or available in the version installed by an application. Check the installed package's exports, CEM, and docs before implementation.
 
-This is a discovery map from the current M3E package/repository taxonomy, not a promise that every item or feature is stable in every release. Consult the per-component docs and roadmap for status.
+| Category | Material pattern | M3E module to check | Design use |
+|---|---|---|---|
+| Actions | Buttons, button groups, split and segmented buttons, FABs, icon buttons | `button`, `button-group`, `split-button`, `segmented-button`, `fab`, `fab-menu`, `icon-button` | Choose emphasis by importance; keep icon-only actions named and selection state clear. |
+| Navigation and commands | App bar, navigation bar/rail/menu, drawer, tabs, search, breadcrumb, menus | `app-bar`, `nav-bar`, `nav-rail`, `nav-menu`, `drawer-container`, `tabs`, `search`, `breadcrumb`, `menu` | Navigate destinations, related views, or provide contextual commands; see `navigation-patterns.md`. |
+| Overflow and paging | Carousel, slide group, paginator, table of contents | `carousel`, `slide-group`, `paginator`, `toc` | Browse related media/content, navigate overflowing content, or move through long/paged content. |
+| Communication | Badge, progress, loading, skeleton, snackbar, callout, tooltip | `badge`, `progress-indicator`, `loading-indicator`, `skeleton`, `snackbar`, `callout`, `tooltip` | Communicate count, progress, loading, completion, or contextual information without obscuring the task. |
+| Containment | Card, divider, bottom sheet, dialog, expansion panel | `card`, `divider`, `bottom-sheet`, `dialog`, `expansion-panel` | Group related content, interrupt for a focused task, or progressively disclose content. |
+| Input | Checkbox, radio, switch, slider, select/options, text field, autocomplete, chips | `checkbox`, `radio-group`, `switch`, `slider`, `select`, `option`, `form-field`, `autocomplete`, `chips` | Match the control to the value and selection model; provide visible labels and validation. |
+| Date and time input | Calendar, date input/picker, time picker | `calendar`, `date-input`, `datepicker`, `timepicker` | Structured date/time selection; verify locale, keyboard, validation, and range behavior. |
+| Data display | Lists and trees | `list`, `tree` | Present related scannable items or hierarchical data. |
+| Layout and task flow | Content pane, split pane, toolbar, stepper | `content-pane`, `split-pane`, `toolbar`, `stepper` | Adapt content regions, contextual actions, and multi-step workflows to available space. |
+| Contextual interaction | Swipe reveal | `swipe-reveal` | Reveal related item actions on swipe; ensure equivalent actions remain discoverable and operable without swipe. |
+| Content and visual primitives | Heading, icon, avatar, shape | `heading`, `icon`, `avatar`, `shape` | Structure content, display identity/icons, or add purposeful decorative emphasis. |
+| Form/layout helper | Auto-sizing textarea | `textarea-autosize` | Resize a linked textarea to fit content; this is a behavior helper, not a replacement for a labeled form control. |
+| Gesture utilities | Gesture recognizers | `gestures` (plus its documented recognizer subpaths) | Specialized pointer/touch interactions; not a substitute for accessible controls or standard keyboard behavior. |
+| Theme | Theme boundary and token generation | `theme` | Configure supported palette, scheme, contrast, density, and motion for nested components. |
+
+The package also exports `all` and `core` entry points; these are bundles/infrastructure rather than user-facing component families. Gesture recognizers are an interaction utility, not conventional Material UI widgets.
 
 ## Verified M3E Element Examples
 
@@ -44,6 +49,15 @@ The following module and element names were checked against current repository c
 | `@m3e/web/progress-indicator` | `m3e-linear-progress-indicator`, `m3e-circular-progress-indicator`; determinate, indeterminate/buffer, standard/wavy variants |
 | `@m3e/web/menu` | menu, menu item, checkbox/radio menu items, item group, menu trigger |
 | `@m3e/web/dialog` | dialog, dialog trigger, dialog action; alert, dismissible, open and focus-trap options |
+| `@m3e/web/carousel` | `m3e-carousel`, `m3e-carousel-item`, `m3e-carousel-grid`; responsive content browsing |
+| `@m3e/web/drawer-container` | `m3e-drawer-container`, `m3e-drawer-toggle`; start/end drawers around main content |
+| `@m3e/web/stepper` | `m3e-stepper`, `m3e-step`, `m3e-step-panel`, next/previous/reset actions |
+| `@m3e/web/swipe-reveal` | `m3e-swipe-reveal`, `m3e-swipe-reveal-group`; reveal contextual actions |
+| `@m3e/web/slide-group` | `m3e-slide-group`; controls for overflowing content |
+| `@m3e/web/shape` | `m3e-shape`; Material shape library and morphing |
+| `@m3e/web/textarea-autosize` | `m3e-textarea-autosize`; linked textarea sizing helper |
+| `@m3e/web/option` | `m3e-option`, `m3e-optgroup`, `m3e-option-panel`; option primitives used by selection components |
+| `@m3e/web/gestures` | Declarative gesture elements and programmatic recognizer utilities; specialized interaction API |
 | `@m3e/web/theme` | `m3e-theme`; color, palette variant, scheme, contrast, density, motion, strong focus |
 
 For every module, the package README documents the full attributes, events, slots, and CSS custom properties. Use those API tables when a detail matters; the summary above intentionally omits defaults and complex event semantics.

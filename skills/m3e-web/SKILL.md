@@ -38,7 +38,7 @@ Do not describe an M3E implementation detail as an official Google requirement. 
 | Need | Start here |
 |---|---|
 | New app shell or responsive navigation | `references/navigation-patterns.md` + `references/web-layout-and-accessibility.md` |
-| One component or form | `references/component-catalog.md`; verify M3E props/events/slots in `references/m3e-web-components.md` |
+| One component or form | `references/component-catalog.md` for the `@m3e/web@2.13.7` inventory snapshot; verify installed-version props/events/slots in `references/m3e-web-components.md` |
 | Brand theme, dark mode, contrast or content-derived color | `references/theming-and-dynamic-color.md` |
 | Type, shape, elevation or motion treatment | `references/typography-and-shape.md` + `references/expressive-guidelines.md` |
 | Audit an existing screen or repo | Compliance Review below + `references/web-layout-and-accessibility.md` audit |
@@ -66,15 +66,18 @@ Do not assume that every Material role is emitted by every M3E version or that a
 |---|---|---|
 | Buttons / button group / split button | `button`, `button-group`, `split-button` | Filled, tonal, elevated, outlined, text; confirm group selection behavior |
 | FAB / FAB menu / icon button | `fab`, `fab-menu`, `icon-button` | Screen-level primary action; icon-only controls need names |
-| Cards / dialog / bottom sheet | `card`, `dialog`, `bottom-sheet` | Content grouping, focused interruption, supplemental task |
+| Cards / dialog / bottom sheet / carousel | `card`, `dialog`, `bottom-sheet`, `carousel` | Content grouping, focused interruption, supplemental task, browsable media/content |
 | Checkbox / radio / switch / slider | `checkbox`, `radio-group`, `switch`, `slider` | Match control to independent, exclusive, immediate, or approximate choice |
-| Text / select / date / time | `form-field`, `select`, `date-input`, `datepicker`, `calendar`, `timepicker` | Labels, validation, locale, keyboard and form behavior |
-| Chips / autocomplete | `chips`, `autocomplete` | Assist, filter, input, suggestion, completion |
-| Navigation / search / tabs | `app-bar`, `nav-bar`, `nav-rail`, `nav-menu`, `search`, `tabs` | Destination navigation versus in-page peer views |
-| List / tree / progress / feedback | `list`, `tree`, `progress-indicator`, `loading-indicator`, `snackbar`, `tooltip` | Scanning, hierarchy, status, transient feedback |
-| Responsive layout primitives | `content-pane`, `split-pane`, `expansion-panel` | Panes, resizing, progressive disclosure |
+| Text / select / date / time | `form-field`, `select`, `option`, `autocomplete`, `textarea-autosize`, `date-input`, `datepicker`, `calendar`, `timepicker` | Labels, validation, locale, keyboard and form behavior |
+| Chips | `chips` | Assist, filter, input, suggestion |
+| Navigation / commands / overflow | `app-bar`, `nav-bar`, `nav-rail`, `nav-menu`, `drawer-container`, `menu`, `search`, `tabs`, `breadcrumb`, `slide-group`, `paginator`, `toc` | Destination navigation, contextual commands, related views, hierarchy, or overflowing content |
+| List / tree / progress / feedback | `list`, `tree`, `progress-indicator`, `loading-indicator`, `skeleton`, `badge`, `callout`, `snackbar`, `tooltip`, `avatar` | Scanning, hierarchy, status, transient feedback, identity |
+| Responsive layout primitives | `content-pane`, `split-pane`, `expansion-panel`, `toolbar`, `stepper`, `swipe-reveal` | Panes, resizing, progressive disclosure, task flows, contextual actions |
+| Typography / graphics | `heading`, `icon`, `shape`, `divider` | Semantic headings, iconography, decorative shapes, separation |
+| Theme | `theme` | Configure supported palette, scheme, contrast, density, and motion |
+| Gesture utilities | `gestures` | Optional recognizers for specialized pointer/touch interactions; not a substitute for accessible controls |
 
-This is a family-level routing table, not a complete API index. See `references/component-catalog.md` for design criteria and `references/m3e-web-components.md` for package usage.
+This is a quick routing table, not an API guarantee. It reflects the M3E repository's `@m3e/web@2.13.7` export inventory checked on 2026-11-26; verify exact exports and APIs against the installed package version.
 
 ## Platform Boundary
 
