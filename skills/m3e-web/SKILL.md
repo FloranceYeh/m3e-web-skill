@@ -89,6 +89,7 @@ This skill covers browser-based interfaces only: HTML, CSS, JavaScript/TypeScrip
 - Do not add generic shadows, nested cards, large corner radii, or expressive motion as decoration without a hierarchy or interaction purpose.
 - Do not use a switch for a choice that requires a separate submit step, or tabs for unrelated app destinations.
 - Do not hide essential actions behind hover, omit labels from navigation without an accessible name, or use placeholder text as the only form label.
+- Do not use the HTML `title` attribute to provide tooltip behavior; use the documented M3E tooltip component instead. Keep essential information visible and ensure controls still have accessible names.
 - Do not stretch text-heavy content across wide windows or let fixed navigation obscure content.
 - Do not remove focus indicators, keyboard behavior, or reduced-motion support when customizing components.
 - Do not default to custom CSS Grid/Flex layouts or bespoke wrappers before checking for an M3E layout component; treat custom layout CSS as a deliberate fallback, not the starting point.

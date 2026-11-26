@@ -95,7 +95,7 @@ Use `actionable` only when the entire card has one clear primary action. Do not 
 
 - **Progress:** Distinguish determinate progress from indeterminate activity. Provide a textual status when the visual indicator alone would not explain what is happening.
 - **Snackbar:** Use for brief, non-blocking feedback and a short optional action. Do not use it for critical errors or information that must remain visible.
-- **Tooltip:** Reveal concise supplementary labels on hover and keyboard focus. Do not put essential instructions only in a tooltip, especially for touch users.
+- **Tooltip:** Use the documented M3E tooltip component for concise supplementary labels on hover and keyboard focus; do not use the HTML `title` attribute as a substitute. Do not put essential instructions only in a tooltip, especially for touch users, and ensure the trigger has its own accessible name.
 - **Card:** Choose filled, outlined, or elevated treatment to create hierarchy. Keep card content and actions coherent; avoid nesting cards without a real grouping need.
 - **Dialog / sheet:** Use a dialog for a focused interruption requiring a decision or input; use sheets for supplemental content and contextual tasks. Keep focus managed and ensure dismissal behavior matches the consequence of the action.
 - **Divider:** Use sparingly to separate groups; spacing and surface hierarchy often provide enough separation.
