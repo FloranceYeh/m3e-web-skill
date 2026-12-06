@@ -52,7 +52,7 @@ Material 3 Expressive is a design system direction, not a requirement to make ev
 | Color expression | Brand or content palette helps the user recognize context | Semantic pairs remain legible in light/dark and selected/error/disabled states |
 | Typography emphasis | A title, value, or selected item needs clear hierarchy | Text wraps, scales, and remains readable with localization and zoom |
 | Shape variation | A component's role or selected state benefits from a distinct silhouette | The shape does not imply state by itself; transitions honor reduced motion |
-| Spring motion | A state change benefits from responsive, interruptible feedback | M3E theme uses expressive motion; custom animations do not fight component motion |
+| Spring motion | A state change benefits from responsive, interruptible feedback | Select the M3E theme motion setting and use the component's built-in transition |
 | Adaptive composition | Wider windows can show related content simultaneously | Navigation and panes move at content-appropriate thresholds |
 | Density | A data-heavy workflow benefits from compact presentation | Compact targets remain operable and controls do not become crowded |
 
@@ -88,5 +88,5 @@ Use current official pages as the normative source. The announcement summarizes 
 - [ ] Tonal surfaces establish hierarchy; shadows are purposeful.
 - [ ] Expressive details improve emphasis or feedback without obscuring task completion.
 - [ ] High-salience expression is concentrated on important hierarchy or state changes.
-- [ ] Custom motion does not conflict with M3E's motion tokens or component transitions.
+- [ ] Controls use built-in state feedback and preserve visible focus across input methods.
 - [ ] Mouse-only and platform-specific behaviors have usable browser alternatives.

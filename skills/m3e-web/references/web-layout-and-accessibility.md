@@ -126,8 +126,6 @@ body { margin: 0; }
   height: 100vh;
   height: 100dvh;
   overflow: clip;
-  color: var(--md-sys-color-on-surface);
-  background: var(--md-sys-color-surface);
 }
 .app-content { min-width: 0; min-height: 0; overflow-y: auto; }
 @media (min-width: 600px) {

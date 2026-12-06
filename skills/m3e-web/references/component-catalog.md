@@ -32,7 +32,7 @@ The following module and element names were checked against current repository c
 
 | Module import | Elements / important API |
 |---|---|
-| `@m3e/web/button` | `m3e-button`; variants `filled`, `tonal`, `elevated`, `outlined`, `text`; `size` XS–XL; rounded/square; toggle and selected state |
+| `@m3e/web/button` | `m3e-button`; variants `filled`, `tonal`, `elevated`, `outlined`, `text`; `size` XS-XL; rounded/square; toggle and selected state |
 | `@m3e/web/icon-button` | `m3e-icon-button`; filled/tonal/outlined variants, size and width options, toggle state; provide an accessible name |
 | `@m3e/web/fab` | `m3e-fab`; variants `primary`, `primary-container`, `secondary`, `secondary-container`, `tertiary`, `tertiary-container`, `surface`; sizes `small`, `medium`, `large`; optional `extended` |
 | `@m3e/web/card` | `m3e-card`; filled/outlined/elevated, actionable, inline, orientation; header/content/actions/footer slots |
@@ -77,7 +77,7 @@ M3 button emphasis generally progresses from filled (highest), filled tonal, ele
 
 M3E button module: `@m3e/web/button`; custom element: `m3e-button`. Current docs list `variant="filled|tonal|elevated|outlined|text"`, `shape="square|rounded"`, and `size="extra-small|small|medium|large|extra-large"`. It supports icon/trailing-icon slots, links, disabled states, and toggle selection. Check the component API for attribute/property names and form semantics. For React, its documented binding is `M3eButton` from `@m3e/react/button`.
 
-The button API documents a cancelable `beforeinput` preceding `input` and `change` for toggle-state changes. Its CSS custom properties follow a component-specific `--m3e-...` contract with variant and state properties. Avoid overriding state tokens casually; prefer documented `variant`, `size`, and theme settings.
+The button API documents a cancelable `beforeinput` preceding `input` and `change` for toggle-state changes. Use its documented `variant`, `size`, and theme settings for appearance. The component supplies visual feedback for each state.
 
 ### Button Groups and Split Buttons
 
@@ -238,4 +238,4 @@ Import `@m3e/web/dialog` and `@m3e/web/button`. Verify return-value handling, ca
 
 ## Components Without a Matching Pattern
 
-Use semantic HTML plus M3/M3E tokens for gaps in library coverage. Preserve the design intent, interaction states, responsive behavior, and accessibility. Do not copy `md-*` tags or CSS custom properties from `@material/web`; M3E uses its own `m3e-*` elements, modular imports, theme integration, and token names.
+Use semantic HTML for gaps in library coverage. Preserve native appearance, keyboard behavior, and focus indicators. Use layout CSS to position the control alongside M3E components.

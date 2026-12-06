@@ -97,19 +97,7 @@ There is no standard browser API for Android wallpaper-derived Material color. D
 
 ## Dark Mode and Theme Switching
 
-Support system preference with `prefers-color-scheme` when appropriate, while allowing an explicit user choice to override it. Prefer updating the theme boundary through M3E's theme API. Avoid manually setting only a few color variables if the component set expects a broader scheme.
-
-```css
-:root { color-scheme: light; }
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; }
-}
-/* An explicit app setting may override the system preference. */
-[data-theme="light"] { color-scheme: light; }
-[data-theme="dark"] { color-scheme: dark; }
-```
-
-When using M3E, prefer setting the `scheme` attribute on the theme element instead of implementing a competing CSS-only palette. `auto` follows the library's documented automatic scheme behavior; explicit user preference should select `light` or `dark`. Persist only the user's preference, not the computed palette, so scheme and source color changes can recompute tokens.
+Set `scheme="auto"` on `m3e-theme` to follow the system preference. For an explicit user choice, set `scheme` to `light` or `dark` on the same element. Persist the preference so M3E can recompute the palette when the scheme or source color changes.
 
 ## Brand Colors and Scoped Themes
 

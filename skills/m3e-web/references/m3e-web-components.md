@@ -126,21 +126,7 @@ Import the theme module and each used component module. If `m3e-theme` is nested
 
 M3E's documented `scheme` options include `auto`, `light`, and `dark`; `contrast` includes `standard`, `medium`, and `high`; `motion` includes `standard` and `expressive`. Its theme `variant` controls generated palette style (for example `tonal-spot`, `expressive`, `vibrant`, `neutral`, `monochrome`, `fidelity`, `rainbow`, `fruit-salad`, and `content`). Theme density accepts `-3` through `+1`, but individual components clamp values to their own supported ranges. For a documented example, a medium `m3e-button` clamps the minimum to `-2`; values `-3` and `-2` render identically for that size. Density-aware components preserve their documented minimum touch target. Check the exact component docs rather than assuming the theme's full range applies to every size.
 
-Prefer the theme boundary over hand-authoring incomplete role sets. Use semantic roles in custom layout CSS only when verified in the actual M3E token contract; the library may include legacy and additional roles. Do not assume that `@material/web` component variables are accepted by M3E.
-
-```css
-/* Verify role availability and token names against the installed M3E version. */
-.app-shell {
-  color: var(--md-sys-color-on-surface);
-  background: var(--md-sys-color-surface);
-}
-
-.compact-density {
-  --md-sys-density-scale: -3;
-}
-```
-
-Component custom properties are API surface. Read that component's CSS property table before overriding one; prefer changing the theme role to changing a single state-specific component token. Avoid reaching into shadow DOM with selectors or global `!important` rules.
+Configure color, density, motion, and focus through `m3e-theme`, as in the example above. Choose a control's appearance through its documented attributes. For example, `variant="outlined"` on `m3e-button` supplies the border and its state changes.
 
 ## Framework and Rendering Notes
 

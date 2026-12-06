@@ -30,7 +30,7 @@ Do not describe an M3E implementation detail as an official Google requirement. 
 
 1. Identify the target framework, package version, screen classes, and interaction requirements. If the project already has a stack, follow it.
 2. Think in a component tree, like Flutter's widget composition: build each screen by composing reusable M3E components and layout primitives, with semantic HTML for content and structure. Prefer available M3E layout components (such as `content-pane`, `split-pane`, and `expansion-panel`) over hand-built CSS layouts; verify the installed version's API and responsive behavior. Read `references/web-layout-and-accessibility.md` for responsive shells, panes, and interaction considerations.
-3. Use M3E Web Components by default. Use `@m3e/react` bindings in React projects when they fit the installed version; use `@m3e/web` directly in other frameworks. Avoid custom CSS for layout or component appearance when an M3E component or token already meets the need. Add only the minimal CSS needed for gaps, sizing constraints, responsive behavior, or a pattern with no suitable M3E primitive, and keep it token-based and accessible.
+3. Use M3E Web Components by default. Use `@m3e/react` bindings in React projects when they fit the installed version, or `@m3e/web` directly. **Use custom CSS only for layout** (placement, spacing between elements, sizing, scrolling, and responsive arrangement). Choose appearance through `m3e-theme` and documented component options such as `variant`. Preserve M3E styling and browser defaults for native controls, including inputs slotted into `m3e-form-field`. Do not add borders, backgrounds, shadows, or custom hover, pressed, focus, ripple, or transition effects to controls or their wrappers.
 4. Apply semantic system color, typography, shape, elevation, and motion tokens. Prefer the M3E theme APIs and tokens supported by the installed version. Read `references/expressive-guidelines.md` for normative design guidance and `references/m3e-web-components.md` for library setup and component coverage.
 5. Preserve native keyboard behavior, focus visibility, reduced-motion preferences, contrast, and touch target requirements. Avoid replacing semantic controls with decorative custom elements.
 6. Validate the actual target breakpoints, theme modes, interaction states, keyboard flow, and reduced-motion mode. For an audit, use the checklists in the references.
@@ -47,7 +47,7 @@ Do not describe an M3E implementation detail as an official Google requirement. 
 
 ## Design Tokens
 
-Treat the following as semantic Material role names. M3E's `m3e-theme` generates and supplies its supported tokens to nested theme-aware components; custom CSS should consume the installed release's token contract rather than redefining roles from memory.
+Treat the following as semantic Material role names. `m3e-theme` supplies the tokens supported by the installed version to nested theme-aware components.
 
 | Token family | Roles / scales | Primary use |
 |---|---|---|
@@ -88,7 +88,7 @@ This skill covers browser-based interfaces only: HTML, CSS, JavaScript/TypeScrip
 
 ## Anti-Patterns
 
-- Do not use raw hex colors throughout components when semantic theme roles are available.
+- Use a component's outlined variant for an outline and `m3e-divider` for a separator. Hand-drawn borders around components or their wrappers bypass the theme.
 - Do not mix Material 2 patterns, Material Web (`md-*` tags), and M3E (`m3e-*` tags) in one implementation without a clear compatibility reason.
 - Do not assert parity with official M3 Expressive from a library name or marketing description; verify the actual component and version.
 - Do not use color alone for selected, error, focus, or disabled state.

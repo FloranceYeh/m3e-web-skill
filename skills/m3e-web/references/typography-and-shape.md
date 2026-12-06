@@ -40,7 +40,7 @@ Default tracking reference: Display Large `-0.25px`; Title Medium `0.15px`; Titl
 
 Common component mapping: button/chip label → Label Large; navigation label → Label Medium; card title → Title Medium; top app bar → Title Large; list headline → Body Large; list supporting text → Body Medium; dialog headline → Headline Small; tooltip → Body Small. Let semantics and content hierarchy win over mechanical mapping.
 
-M3E's theme docs explicitly describe generated `--md-sys-color-*`, `--md-sys-density-scale`, and `--md-sys-motion-spring-*` tokens. Do not assume `--md-sys-typescale-*` or `--md-sys-shape-*` variables are generated unless current package docs or CEM list them. For custom HTML typography, use the actual M3E heading component or define application-owned type tokens; do not reference unverified system variables.
+M3E's theme docs describe generated `--md-sys-color-*`, `--md-sys-density-scale`, and `--md-sys-motion-spring-*` tokens. For heading typography, choose the role and size on `m3e-heading`.
 
 Use the M3E theme's documented type roles or CSS variables. Check wrapping, line length, zoom, and localization. Variable fonts such as Roboto Flex may offer optical sizing and weight axes, but font choice remains a product decision and must preserve legibility.
 
@@ -82,20 +82,4 @@ Treat these as conceptual reference levels, not CSS `z-index` values. Tonal surf
 
 ## Motion
 
-Expressive motion favors responsive spring-like movement for stateful interactions where it improves feedback. Use M3E's documented motion system when available. For custom web transitions, use motion tokens or a restrained CSS transition, but do not describe a timed easing curve as spring physics.
-
-Use motion to communicate entrance, exit, state, or spatial relationship. Keep repeated micro-interactions short; use more time only for larger transitions. Respect `prefers-reduced-motion: reduce` by removing nonessential movement while preserving clear state feedback.
-
-M3E's current theme docs expose `motion="standard|expressive"` and describe spring-derived `--md-sys-motion-spring-*` tokens, using CSS `linear()` when supported and cubic-bezier approximations otherwise. Prefer that system for M3E controls. Do not override component spring tokens globally without confirming how the installed release composes them.
-
-For custom transitions that do not use spring tokens, the Material emphasized curves are `cubic-bezier(0.2, 0, 0, 1)` (emphasized), `cubic-bezier(0.05, 0.7, 0.1, 1)` (enter/decelerate), and `cubic-bezier(0.3, 0, 0.8, 0.15)` (exit/accelerate). A typical transition reference is 400ms for enter and 200ms for exit; tune to distance, prominence, and interaction latency. These curves describe timed transitions, not spring physics.
-
-```css
-@media (prefers-reduced-motion: no-preference) {
-  .custom-stateful-region {
-    transition: opacity 180ms ease, transform 220ms ease;
-  }
-}
-```
-
-For native M3E controls, avoid overriding component motion unless there is a specific product need; global overrides can break interaction feedback and focus affordances.
+Set `motion="standard"` or `motion="expressive"` on `m3e-theme`. M3E components supply their own interaction transitions and state feedback. Verify that focus and state changes remain clear with reduced motion enabled.
