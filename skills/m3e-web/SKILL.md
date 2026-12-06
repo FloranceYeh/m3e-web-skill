@@ -26,6 +26,8 @@ Do not describe an M3E implementation detail as an official Google requirement. 
 
 ## Workflow
 
+**Keep scrolling inside the main content area.** At every breakpoint, size the app shell to the viewport and keep the app bar and persistent navigation outside the scrolling content. Long content should scroll within `main` or its individual panes while the document stays stationary.
+
 1. Identify the target framework, package version, screen classes, and interaction requirements. If the project already has a stack, follow it.
 2. Think in a component tree, like Flutter's widget composition: build each screen by composing reusable M3E components and layout primitives, with semantic HTML for content and structure. Prefer available M3E layout components (such as `content-pane`, `split-pane`, and `expansion-panel`) over hand-built CSS layouts; verify the installed version's API and responsive behavior. Read `references/web-layout-and-accessibility.md` for responsive shells, panes, and interaction considerations.
 3. Use M3E Web Components by default. Use `@m3e/react` bindings in React projects when they fit the installed version; use `@m3e/web` directly in other frameworks. Avoid custom CSS for layout or component appearance when an M3E component or token already meets the need. Add only the minimal CSS needed for gaps, sizing constraints, responsive behavior, or a pattern with no suitable M3E primitive, and keep it token-based and accessible.

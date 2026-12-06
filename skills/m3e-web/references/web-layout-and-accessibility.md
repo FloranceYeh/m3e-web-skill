@@ -107,7 +107,7 @@ For a draggable divider, prefer a documented M3E split-pane component when it fi
 ```html
 <div class="app-shell">
   <header class="app-bar"><h1>Projects</h1></header>
-  <main class="app-content">
+  <main class="app-content" tabindex="0">
     <section class="feed" aria-label="Recent projects">
       <m3e-card>...</m3e-card>
     </section>
@@ -119,19 +119,26 @@ For a draggable divider, prefer a documented M3E split-pane component when it fi
 Use the M3E component docs for exact custom element names and slots. The shell owns responsive placement and app routing; component internals should own their documented interaction behavior.
 
 ```css
+body { margin: 0; }
 .app-shell {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
   color: var(--md-sys-color-on-surface);
   background: var(--md-sys-color-surface);
 }
-.app-content { min-width: 0; min-height: 0; overflow: auto; }
+.app-content { min-width: 0; min-height: 0; overflow-y: auto; }
 @media (min-width: 600px) {
   .app-shell { grid-template-columns: 80px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .app-content { grid-column: 2; }
+  .app-bar { grid-column: 1 / -1; }
+  .compact-navigation { grid-area: 2 / 1; }
+  .app-content { grid-area: 2 / 2; }
 }
 ```
+
+Allow intermediate flex or grid items between the shell and the scrolling region to shrink with `min-height: 0`. When list and detail panes scroll independently, give each pane the available height and let each handle its own overflow. Keep a visible focus indicator on keyboard-focusable scrolling regions.
 
 Treat viewport units carefully on mobile. Prefer `100dvh` with a fallback where needed; account for safe-area insets around fixed bottom navigation (`env(safe-area-inset-bottom)`) and ensure focused controls are not obscured by the virtual keyboard.
 
@@ -219,6 +226,7 @@ Use container queries for components that appear in both full-width and narrow p
 
 - [ ] Test the actual minimum supported width, intermediate widths, and a wide desktop window.
 - [ ] Navigation and panes adapt without duplicating routes or hiding the current location.
+- [ ] At compact and expanded widths, scroll long content to its last item using pointer and keyboard input. The main area or active pane scrolls, the document stays at the top, and persistent navigation remains visible.
 - [ ] Content remains readable and does not overflow when labels are long or text is enlarged.
 - [ ] All actions can be completed with keyboard alone and focus is visible.
 - [ ] Dialogs, menus, sheets, and popovers have correct accessible names and predictable focus return.
