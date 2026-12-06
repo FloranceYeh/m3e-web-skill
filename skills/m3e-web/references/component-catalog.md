@@ -4,7 +4,7 @@ Use this reference for design intent and component selection. The table maps com
 
 ## M3E Component Map
 
-This inventory was checked against the `@m3e/web` exports and component documentation on the repository's `main` branch on 2026-11-26 (package manifest version 2.13.7). It describes discoverable modules, not a promise that every API is stable or available in the version installed by an application. Check the installed package's exports, CEM, and docs before implementation.
+This inventory was checked against the exports and Custom Elements Manifest published in `@m3e/web@2.14.1` on npm, as of 2026-12-06. Check the installed package's exports, CEM, and docs before implementation.
 
 | Category | Material pattern | M3E module to check | Design use |
 |---|---|---|---|
@@ -16,6 +16,7 @@ This inventory was checked against the `@m3e/web` exports and component document
 | Input | Checkbox, radio, switch, slider, select/options, text field, autocomplete, chips | `checkbox`, `radio-group`, `switch`, `slider`, `select`, `option`, `form-field`, `autocomplete`, `chips` | Match the control to the value and selection model; provide visible labels and validation. |
 | Date and time input | Calendar, date input/picker, time picker | `calendar`, `date-input`, `datepicker`, `timepicker` | Structured date/time selection; verify locale, keyboard, validation, and range behavior. |
 | Data display | Lists and trees | `list`, `tree` | Present related scannable items or hierarchical data. |
+| Media | Playback timeline | `seekbar` | Seek through a recording and display buffered progress. |
 | Layout and task flow | Content pane, split pane, toolbar, stepper | `content-pane`, `split-pane`, `toolbar`, `stepper` | Adapt content regions, contextual actions, and multi-step workflows to available space. |
 | Contextual interaction | Swipe reveal | `swipe-reveal` | Reveal related item actions on swipe; ensure equivalent actions remain discoverable and operable without swipe. |
 | Content and visual primitives | Heading, icon, avatar, shape | `heading`, `icon`, `avatar`, `shape` | Structure content, display identity/icons, or add purposeful decorative emphasis. |
@@ -47,7 +48,8 @@ The following module and element names were checked against current repository c
 | `@m3e/web/tabs` | `m3e-tabs`, `m3e-tab`, `m3e-tab-panel`; primary/secondary variant, stretch and header position |
 | `@m3e/web/list` | list, list item/action/option, action/selection list, expandable list item |
 | `@m3e/web/progress-indicator` | `m3e-linear-progress-indicator`, `m3e-circular-progress-indicator`; determinate, indeterminate/buffer, standard/wavy variants |
-| `@m3e/web/menu` | menu, menu item, checkbox/radio menu items, item group, menu trigger |
+| `@m3e/web/menu` | Menu, menu item, checkbox/radio menu items, item group, menu trigger. Place `m3e-menu-gap` between groups for a transparent gap that becomes a divider when the menu scrolls. |
+| `@m3e/web/seekbar` | `m3e-seekbar` provides an interactive playback timeline. Use `for` to link a media element or supply `value` and `buffer-value` for an app-managed timeline. |
 | `@m3e/web/dialog` | dialog, dialog trigger, dialog action; alert, dismissible, open and focus-trap options |
 | `@m3e/web/carousel` | `m3e-carousel`, `m3e-carousel-item`, `m3e-carousel-grid`; responsive content browsing |
 | `@m3e/web/drawer-container` | `m3e-drawer-container`, `m3e-drawer-toggle`; start/end drawers around main content |

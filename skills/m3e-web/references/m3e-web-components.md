@@ -13,7 +13,7 @@ Read the package documentation before adding dependencies or copying imports. Ch
 
 ### Source and Version Notes
 
-As of 2026-11-26, this reference uses the M3E repository's `main` branch version, `@m3e/web@2.13.7`, as its current baseline. The component inventory and examples are guidance, not a guarantee that every API is available in an application's installed release. Resolve the installed version from the project's lockfile and use its bundled CEM and package documentation for exact exports, attributes, events, slots, and behavior.
+The reference baseline is the npm release of `@m3e/web@2.14.1` and `@m3e/react@2.14.1`, checked on 2026-12-06. Resolve the installed version from the project's lockfile and use its bundled CEM and package documentation for exact exports, attributes, events, slots, and behavior.
 
 Primary implementation references:
 
@@ -169,7 +169,7 @@ Use CEM/custom-data from the installed package version so suggestions match the 
 
 ## Component Discovery
 
-Use `references/component-catalog.md` as the component-family inventory for `@m3e/web@2.13.7` (repository `main`, checked 2026-11-26). It includes recently omitted modules such as `carousel`, `drawer-container`, `shape`, `slide-group`, `stepper`, `swipe-reveal`, `textarea-autosize`, `option`, and `gestures`. The inventory is for discovery only; a module may be a helper or utility rather than a user-facing widget, and availability can differ by release.
+Use `references/component-catalog.md` to select a component and find its import. For the playback timeline, import `@m3e/web/seekbar` or use `M3eSeekbar` from `@m3e/react/seekbar`. For a gap between groups of menu items, import `@m3e/web/menu` or use `M3eMenuGap` from `@m3e/react/menu`.
 
 For each requested component:
 

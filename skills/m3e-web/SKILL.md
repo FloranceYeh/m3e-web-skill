@@ -40,7 +40,7 @@ Do not describe an M3E implementation detail as an official Google requirement. 
 | Need | Start here |
 |---|---|
 | New app shell or responsive navigation | `references/navigation-patterns.md` + `references/web-layout-and-accessibility.md` |
-| One component or form | `references/component-catalog.md` for the `@m3e/web@2.13.7` inventory snapshot; verify installed-version props/events/slots in `references/m3e-web-components.md` |
+| One component or form | `references/component-catalog.md` for the `@m3e/web@2.14.1` inventory. Check installed-version APIs using `references/m3e-web-components.md`. |
 | Brand theme, dark mode, contrast or content-derived color | `references/theming-and-dynamic-color.md` |
 | Type, shape, elevation or motion treatment | `references/typography-and-shape.md` + `references/expressive-guidelines.md` |
 | Audit an existing screen or repo | Compliance Review below + `references/web-layout-and-accessibility.md` audit |
@@ -70,6 +70,7 @@ Do not assume that every Material role is emitted by every M3E version or that a
 | FAB / FAB menu / icon button | `fab`, `fab-menu`, `icon-button` | Screen-level primary action; icon-only controls need names |
 | Cards / dialog / bottom sheet / carousel | `card`, `dialog`, `bottom-sheet`, `carousel` | Content grouping, focused interruption, supplemental task, browsable media/content |
 | Checkbox / radio / switch / slider | `checkbox`, `radio-group`, `switch`, `slider` | Match control to independent, exclusive, immediate, or approximate choice |
+| Media playback timeline | `seekbar` | Seek through audio or video and show buffered progress |
 | Text / select / date / time | `form-field`, `select`, `option`, `autocomplete`, `textarea-autosize`, `date-input`, `datepicker`, `calendar`, `timepicker` | Labels, validation, locale, keyboard and form behavior |
 | Chips | `chips` | Assist, filter, input, suggestion |
 | Navigation / commands / overflow | `app-bar`, `nav-bar`, `nav-rail`, `nav-menu`, `drawer-container`, `menu`, `search`, `tabs`, `breadcrumb`, `slide-group`, `paginator`, `toc` | Destination navigation, contextual commands, related views, hierarchy, or overflowing content |
@@ -79,7 +80,7 @@ Do not assume that every Material role is emitted by every M3E version or that a
 | Theme | `theme` | Configure supported palette, scheme, contrast, density, and motion |
 | Gesture utilities | `gestures` | Optional recognizers for specialized pointer/touch interactions; not a substitute for accessible controls |
 
-This is a quick routing table, not an API guarantee. It reflects the M3E repository's `@m3e/web@2.13.7` export inventory checked on 2026-11-26; verify exact exports and APIs against the installed package version.
+This table reflects the npm release of `@m3e/web@2.14.1`, checked on 2026-12-06. Verify exact exports and APIs against the installed package version.
 
 ## Platform Boundary
 
