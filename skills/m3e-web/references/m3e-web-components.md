@@ -13,7 +13,7 @@ Read the package documentation before adding dependencies or copying imports. Ch
 
 ### Source and Version Notes
 
-The reference baseline is the npm release of `@m3e/web@2.14.1` and `@m3e/react@2.14.1`, checked on 2026-12-06. Resolve the installed version from the project's lockfile and use its bundled CEM and package documentation for exact exports, attributes, events, slots, and behavior.
+The reference baseline is the npm release of `@m3e/web@2.15.1` and `@m3e/react@2.15.1`, checked on 2026-12-20. Resolve the installed version from the project's lockfile and use its bundled CEM and package documentation for exact exports, attributes, events, slots, and behavior.
 
 Primary implementation references:
 
@@ -135,7 +135,7 @@ Configure color, density, motion, and focus through `m3e-theme`, as in the examp
 - **Vue/Svelte/Angular:** use `@m3e/web` custom elements and configure the framework compiler to treat the elements as custom elements where required. Bind DOM properties/events using that framework's custom-element conventions; test event payloads and boolean attributes.
 - **SSR:** custom elements need client registration and may upgrade after initial HTML parse. React bindings are client-only per package documentation. Use framework-supported client boundaries/islands where necessary; avoid assuming server rendering, hydration, or no-JS behavior that has not been verified.
 - **Next.js:** keep `@m3e/react` bindings in a `"use client"` module as required by the React package docs. For direct `@m3e/web` custom elements, isolate registration and DOM-dependent setup in a client component. Do not import browser-only modules across a server-rendered boundary unless the installed release explicitly supports it; verify that server and initial client markup match before custom-element upgrade.
-- **Forms:** verify native form association, name/value serialization, validation, reset, disabled behavior, and submit semantics for each component. Do not infer these from visual similarity to a native control.
+- Use integrated M3E fields for forms when the installed release supports them. See `forms.md` for markup, validation, and submission.
 - **Events:** custom elements may emit native or custom DOM events. In framework wrappers, confirm event name casing, cancellation, bubbling/composition, and whether state is controlled or internally managed.
 
 ## Editor Tooling: Custom Elements Manifest

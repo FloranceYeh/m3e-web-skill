@@ -164,18 +164,12 @@ Check slot composition against the card component docs: a component may allow on
 
 ## Form Layout
 
-Group related controls, use explicit labels and supporting/error messages, and keep submit/cancel actions adjacent to the form. Use M3E `m3e-form-field` for its documented label/subscript treatment with native input controls; consult its API for association and validation behavior.
+Group related controls, use visible labels and supporting messages, and keep actions adjacent to the fields. Use the integrated M3E fields where available. See `forms.md` for field markup and submission behavior.
 
 ```html
 <form class="form-layout">
-  <m3e-form-field>
-    <label slot="label" for="name">Name</label>
-    <input id="name" name="name" autocomplete="name" required />
-  </m3e-form-field>
-  <m3e-form-field>
-    <label slot="label" for="email">Email</label>
-    <input id="email" name="email" type="email" autocomplete="email" required />
-  </m3e-form-field>
+  <m3e-text-field name="name" label="Name" autocomplete="name" required></m3e-text-field>
+  <m3e-text-field name="email" label="Email" type="email" autocomplete="email" required></m3e-text-field>
   <div class="form-layout__actions">
     <m3e-button type="reset">Reset</m3e-button>
     <m3e-button variant="filled" type="submit">Continue</m3e-button>
@@ -188,7 +182,7 @@ Group related controls, use explicit labels and supporting/error messages, and k
 .form-layout__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 ```
 
-Confirm that each custom control participates in native form submission and reset as expected; custom elements do not automatically inherit every native input behavior.
+Import `@m3e/web/text-field` and `@m3e/web/button` for this layout.
 
 ## Large Screens and Foldables
 

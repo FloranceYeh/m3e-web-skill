@@ -4,7 +4,7 @@ Use this reference for design intent and component selection. The table maps com
 
 ## M3E Component Map
 
-This inventory was checked against the exports and Custom Elements Manifest published in `@m3e/web@2.14.1` on npm, as of 2026-12-06. Check the installed package's exports, CEM, and docs before implementation.
+This inventory was checked against the exports and Custom Elements Manifest published in `@m3e/web@2.15.1` on npm, as of 2026-12-20. Check the installed package's exports, CEM, and docs before implementation.
 
 | Category | Material pattern | M3E module to check | Design use |
 |---|---|---|---|
@@ -13,6 +13,7 @@ This inventory was checked against the exports and Custom Elements Manifest publ
 | Overflow and paging | Carousel, slide group, paginator, table of contents | `carousel`, `slide-group`, `paginator`, `toc` | Browse related media/content, navigate overflowing content, or move through long/paged content. |
 | Communication | Badge, progress, loading, skeleton, snackbar, callout, tooltip | `badge`, `progress-indicator`, `loading-indicator`, `skeleton`, `snackbar`, `callout`, `tooltip` | Communicate count, progress, loading, completion, or contextual information without obscuring the task. |
 | Containment | Card, divider, bottom sheet, dialog, expansion panel | `card`, `divider`, `bottom-sheet`, `dialog`, `expansion-panel` | Group related content, interrupt for a focused task, or progressively disclose content. |
+| Integrated form fields | Text, numbers, dates and times, fixed or searchable choices | `text-field`, `textarea`, `number-field`, `date-field`, `dropdown`, `combobox` | See `forms.md` for field selection, markup, validation, and submission. |
 | Input | Checkbox, radio, switch, slider, select/options, text field, autocomplete, chips | `checkbox`, `radio-group`, `switch`, `slider`, `select`, `option`, `form-field`, `autocomplete`, `chips` | Match the control to the value and selection model; provide visible labels and validation. |
 | Date and time input | Calendar, date input/picker, time picker | `calendar`, `date-input`, `datepicker`, `timepicker` | Structured date/time selection; verify locale, keyboard, validation, and range behavior. |
 | Data display | Lists and trees | `list`, `tree` | Present related scannable items or hierarchical data. |
@@ -20,7 +21,7 @@ This inventory was checked against the exports and Custom Elements Manifest publ
 | Layout and task flow | Content pane, split pane, toolbar, stepper | `content-pane`, `split-pane`, `toolbar`, `stepper` | Adapt content regions, contextual actions, and multi-step workflows to available space. |
 | Contextual interaction | Swipe reveal | `swipe-reveal` | Reveal related item actions on swipe; ensure equivalent actions remain discoverable and operable without swipe. |
 | Content and visual primitives | Heading, icon, avatar, shape | `heading`, `icon`, `avatar`, `shape` | Structure content, display identity/icons, or add purposeful decorative emphasis. |
-| Form/layout helper | Auto-sizing textarea | `textarea-autosize` | Resize a linked textarea to fit content; this is a behavior helper, not a replacement for a labeled form control. |
+| Form helpers | Autofill monitoring and textarea autosizing | `autofill`, `textarea-autosize` | Observe browser autofill or resize a linked native textarea. |
 | Gesture utilities | Gesture recognizers | `gestures` (plus its documented recognizer subpaths) | Specialized pointer/touch interactions; not a substitute for accessible controls or standard keyboard behavior. |
 | Theme | Theme boundary and token generation | `theme` | Configure supported palette, scheme, contrast, density, and motion for nested components. |
 
@@ -126,20 +127,7 @@ Use `actionable` only when the entire card has one clear primary action. Do not 
 - **Text fields:** Always provide a label, useful supporting/error text, input type, and appropriate autocomplete behavior. Do not rely on placeholder text as the label.
 - **Date/time:** Respect locale, keyboard editing, validation, timezone, and range semantics; verify the actual M3E component behavior.
 
-### Form Field Pattern
-
-M3E's `@m3e/web/form-field` provides the `m3e-form-field` semantic container around a native form control. The component docs show slots for `label`, `hint`, and `error`; `variant` is `outlined` or `filled`, and `float-label="always"`, `hide-subscript`, `hide-required-marker`, and `error` configure label/validation presentation. Link the label's `for` to the control id and retain native required/type/name/value behavior.
-
-```html
-<m3e-form-field variant="outlined" hide-subscript="never">
-  <label slot="label" for="email">Email</label>
-  <input id="email" name="email" type="email" autocomplete="email" required />
-  <span slot="hint">Used for account notifications.</span>
-  <span slot="error">Enter a valid email address.</span>
-</m3e-form-field>
-```
-
-Use browser validation or application validation deliberately; do not display contradictory native and custom error messages. Verify when the component updates its error slot and how it sets custom validity.
+Use integrated fields for common form inputs. See `forms.md` for their markup and the `m3e-form-field` slot pattern for native controls.
 
 ### Selection Controls
 

@@ -40,7 +40,8 @@ Do not describe an M3E implementation detail as an official Google requirement. 
 | Need | Start here |
 |---|---|
 | New app shell or responsive navigation | `references/navigation-patterns.md` + `references/web-layout-and-accessibility.md` |
-| One component or form | `references/component-catalog.md` for the `@m3e/web@2.14.1` inventory. Check installed-version APIs using `references/m3e-web-components.md`. |
+| Forms, field selection, validation, or submission | `references/forms.md` |
+| One component | `references/component-catalog.md` for the M3E 2.15.1 inventory. Check installed-version APIs using `references/m3e-web-components.md`. |
 | Brand theme, dark mode, contrast or content-derived color | `references/theming-and-dynamic-color.md` |
 | Type, shape, elevation or motion treatment | `references/typography-and-shape.md` + `references/expressive-guidelines.md` |
 | Audit an existing screen or repo | Compliance Review below + `references/web-layout-and-accessibility.md` audit |
@@ -71,7 +72,8 @@ Do not assume that every Material role is emitted by every M3E version or that a
 | Cards / dialog / bottom sheet / carousel | `card`, `dialog`, `bottom-sheet`, `carousel` | Content grouping, focused interruption, supplemental task, browsable media/content |
 | Checkbox / radio / switch / slider | `checkbox`, `radio-group`, `switch`, `slider` | Match control to independent, exclusive, immediate, or approximate choice |
 | Media playback timeline | `seekbar` | Seek through audio or video and show buffered progress |
-| Text / select / date / time | `form-field`, `select`, `option`, `autocomplete`, `textarea-autosize`, `date-input`, `datepicker`, `calendar`, `timepicker` | Labels, validation, locale, keyboard and form behavior |
+| Text / number / date / option fields | `text-field`, `textarea`, `number-field`, `date-field`, `dropdown`, `combobox` | Integrated fields with labels, validation, and native form association |
+| Field composition and helpers | `form-field`, `select`, `option`, `autocomplete`, `autofill`, `textarea-autosize`, `date-input`, `datepicker`, `calendar`, `timepicker` | Compose specialized fields and integrate existing controls |
 | Chips | `chips` | Assist, filter, input, suggestion |
 | Navigation / commands / overflow | `app-bar`, `nav-bar`, `nav-rail`, `nav-menu`, `drawer-container`, `menu`, `search`, `tabs`, `breadcrumb`, `slide-group`, `paginator`, `toc` | Destination navigation, contextual commands, related views, hierarchy, or overflowing content |
 | List / tree / progress / feedback | `list`, `tree`, `progress-indicator`, `loading-indicator`, `skeleton`, `badge`, `callout`, `snackbar`, `tooltip`, `avatar` | Scanning, hierarchy, status, transient feedback, identity |
@@ -80,7 +82,7 @@ Do not assume that every Material role is emitted by every M3E version or that a
 | Theme | `theme` | Configure supported palette, scheme, contrast, density, and motion |
 | Gesture utilities | `gestures` | Optional recognizers for specialized pointer/touch interactions; not a substitute for accessible controls |
 
-This table reflects the npm release of `@m3e/web@2.14.1`, checked on 2026-12-06. Verify exact exports and APIs against the installed package version.
+This table reflects the npm release of `@m3e/web@2.15.1`, checked on 2026-12-20. Verify exact exports and APIs against the installed package version.
 
 ## Platform Boundary
 
