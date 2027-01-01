@@ -7,13 +7,14 @@ M3E is a third-party Material 3 Expressive Web Components project. Its repositor
 | `@m3e/web` | Native custom elements | Use from vanilla JS/TS and non-React frameworks. |
 | `@m3e/react` | React bindings | Use in React projects where the installed package exports the needed component. |
 | `@m3e/icons` | SVG icon assets | Register individual or family icons from this package when using M3E's SVG icon registry. |
+| `@m3e/i18n` | Translation packs | Localization packs and inherited locale/bidi context for M3E Web Components. |
 | `@m3e/mcp` | MCP server | Optional development integration; not a UI runtime dependency. |
 
 Read the package documentation before adding dependencies or copying imports. Check version compatibility between `@m3e/web` and `@m3e/react` in the project lockfile and current package documentation. Keep icon names distinct: `@m3e/web/icon` is the bundler module defining `m3e-icon`; `@m3e/icons` is the published SVG asset package; `@m3e/icon` is an import-map alias used by M3E browser examples, not the SVG package name.
 
 ### Source and Version Notes
 
-The reference baseline is the npm release of `@m3e/web@2.15.1` and `@m3e/react@2.15.1`, checked on 2026-12-20. Resolve the installed version from the project's lockfile and use its bundled CEM and package documentation for exact exports, attributes, events, slots, and behavior.
+The reference baseline is `@m3e/web@2.18.0` and `@m3e/react@2.18.0` (released 2026-12-30, checked on 2026-12-31), including `@m3e/i18n` language packs and inherited locale/bidi context (WCAG 3.1.2), expressive appearance on `form-field` and ready-made fields, `masked field`, `secret`, `loading-indicator` support on `button`/`icon-button`, `option` icons in selects and chips, explicit `list` line counts and exposed button parts, `calendar` accessible range and special-date descriptions, and a configurable `bottom-sheet` hide threshold. Resolve the installed version from the project's lockfile and use its bundled CEM and package documentation for exact exports, attributes, events, slots, and behavior.
 
 Primary implementation references:
 

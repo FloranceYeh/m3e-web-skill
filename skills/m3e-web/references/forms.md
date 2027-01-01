@@ -1,6 +1,6 @@
 # M3E Forms
 
-Use a native `<form>` inside the `m3e-theme` boundary. In `@m3e/web@2.15.1`, integrated fields supply their own labels, supporting text, validation, and form association. Give each field a visible `label` and each submitted value a `name`. [M3E text field](https://matraic.github.io/m3e/components/text-field.html)
+Use a native `<form>` inside the `m3e-theme` boundary. In `@m3e/web@2.18.0`, integrated fields supply their own labels, supporting text, validation, form association, and expressive appearance support; M3E also provides `masked field` and `secret` (with field/blur concealment). Verify exact element names and attribute values in the installed version's docs/CEM. Give each field a visible `label` and each submitted value a `name`. [M3E text field](https://matraic.github.io/m3e/components/text-field.html)
 
 | Value | Import and element | Field options |
 |---|---|---|

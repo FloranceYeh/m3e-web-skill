@@ -1,16 +1,9 @@
 ---
 name: m3e-web
-description: >
-  Design and implement Material 3 Expressive interfaces for the web. Use M3E
-  (matraic/m3e) Web Components as the primary component implementation, with
-  React bindings where useful; adapt the same design guidance to other web
-  frameworks. Covers M3 Expressive tokens, components, responsive layouts,
-  theming, motion, and accessibility. Use when: "M3 Expressive web", "M3E",
-  "Material 3 Expressive website", or a web UI specifically using m3e.
+description: 'Design and implement Material 3 Expressive interfaces for the web. Use M3E (matraic/m3e) Web Components as the primary component implementation, with React bindings where useful; adapt the same design guidance to other web frameworks. Covers M3 Expressive tokens, components, responsive layouts, theming, motion, and accessibility. Use when: "M3 Expressive web", "M3E", "Material 3 Expressive website", or a web UI specifically using m3e.'
 user-invokable: true
 argument-hint: "[component|theme|layout|scaffold|audit] [description or URL]"
 ---
-
 # Material 3 Expressive for Web
 
 Use this skill to design, implement, or review web interfaces following Material 3 Expressive (M3E). Apply Google's design guidance to web platform conventions and use [M3E](https://github.com/matraic/m3e) as the preferred component library. M3E is an independent project, not a Google product; its API coverage is not the same thing as official design guidance.
@@ -41,7 +34,7 @@ Do not describe an M3E implementation detail as an official Google requirement. 
 |---|---|
 | New app shell or responsive navigation | `references/navigation-patterns.md` + `references/web-layout-and-accessibility.md` |
 | Forms, field selection, validation, or submission | `references/forms.md` |
-| One component | `references/component-catalog.md` for the M3E 2.15.1 inventory. Check installed-version APIs using `references/m3e-web-components.md`. |
+| One component | `references/component-catalog.md` for the M3E 2.18.0 inventory. Check installed-version APIs using `references/m3e-web-components.md`. |
 | Brand theme, dark mode, contrast or content-derived color | `references/theming-and-dynamic-color.md` |
 | Type, shape, elevation or motion treatment | `references/typography-and-shape.md` + `references/expressive-guidelines.md` |
 | Audit an existing screen or repo | Compliance Review below + `references/web-layout-and-accessibility.md` audit |
@@ -67,22 +60,22 @@ Do not assume that every Material role is emitted by every M3E version or that a
 
 | Material pattern | M3E module family | Key selection |
 |---|---|---|
-| Buttons / button group / split button | `button`, `button-group`, `split-button` | Filled, tonal, elevated, outlined, text; confirm group selection behavior |
-| FAB / FAB menu / icon button | `fab`, `fab-menu`, `icon-button` | Screen-level primary action; icon-only controls need names |
-| Cards / dialog / bottom sheet / carousel | `card`, `dialog`, `bottom-sheet`, `carousel` | Content grouping, focused interruption, supplemental task, browsable media/content |
+| Buttons / button group / split button | `button`, `button-group`, `split-button` | Filled, tonal, elevated, outlined, text; `loading-indicator` support; confirm group selection behavior |
+| FAB / FAB menu / icon button | `fab`, `fab-menu`, `icon-button` | Screen-level primary action; `icon-button` supports `loading-indicator`; icon-only controls need names |
+| Cards / dialog / bottom sheet / carousel | `card`, `dialog`, `bottom-sheet`, `carousel` | Content grouping, focused interruption, supplemental task (`bottom-sheet` configurable hide threshold), browsable media/content |
 | Checkbox / radio / switch / slider | `checkbox`, `radio-group`, `switch`, `slider` | Match control to independent, exclusive, immediate, or approximate choice |
 | Media playback timeline | `seekbar` | Seek through audio or video and show buffered progress |
-| Text / number / date / option fields | `text-field`, `textarea`, `number-field`, `date-field`, `dropdown`, `combobox` | Integrated fields with labels, validation, and native form association |
-| Field composition and helpers | `form-field`, `select`, `option`, `autocomplete`, `autofill`, `textarea-autosize`, `date-input`, `datepicker`, `calendar`, `timepicker` | Compose specialized fields and integrate existing controls |
+| Text / number / date / option fields | `text-field`, `textarea`, `number-field`, `date-field`, `dropdown`, `combobox` | Integrated fields with labels, validation, native form association, and expressive appearance; also includes `masked field` and `secret` (verify exact subpath/tag in installed docs) |
+| Field composition and helpers | `form-field`, `select`, `option`, `autocomplete`, `autofill`, `textarea-autosize`, `date-input`, `datepicker`, `calendar`, `timepicker` | Compose specialized fields and integrate existing controls; `option` icons in selects/chips, `calendar` accessible range/special-date descriptions |
 | Chips | `chips` | Assist, filter, input, suggestion |
 | Navigation / commands / overflow | `app-bar`, `nav-bar`, `nav-rail`, `nav-menu`, `drawer-container`, `menu`, `search`, `tabs`, `breadcrumb`, `slide-group`, `paginator`, `toc` | Destination navigation, contextual commands, related views, hierarchy, or overflowing content |
-| List / tree / progress / feedback | `list`, `tree`, `progress-indicator`, `loading-indicator`, `skeleton`, `badge`, `callout`, `snackbar`, `tooltip`, `avatar` | Scanning, hierarchy, status, transient feedback, identity |
+| List / tree / progress / feedback | `list`, `tree`, `progress-indicator`, `loading-indicator`, `skeleton`, `badge`, `callout`, `snackbar`, `tooltip`, `avatar` | Scanning (`list` explicit line counts & button parts), hierarchy, status, transient feedback, identity |
 | Responsive layout primitives | `content-pane`, `split-pane`, `expansion-panel`, `toolbar`, `stepper`, `swipe-reveal` | Panes, resizing, progressive disclosure, task flows, contextual actions |
 | Typography / graphics | `heading`, `icon`, `shape`, `divider` | Semantic headings, iconography, decorative shapes, separation |
-| Theme | `theme` | Configure supported palette, scheme, contrast, density, and motion |
+| Theme / localization | `theme`, `@m3e/i18n` | Configure supported palette, scheme, contrast, density, motion, and locale/bidi context |
 | Gesture utilities | `gestures` | Optional recognizers for specialized pointer/touch interactions; not a substitute for accessible controls |
 
-This table reflects the npm release of `@m3e/web@2.15.1`, checked on 2026-12-20. Verify exact exports and APIs against the installed package version.
+This table reflects `@m3e/web@2.18.0` (released 2026-12-30, checked on 2026-12-31). Verify exact exports and APIs against the installed package version.
 
 ## Platform Boundary
 

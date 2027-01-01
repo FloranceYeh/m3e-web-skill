@@ -4,7 +4,7 @@ Use this reference for design intent and component selection. The table maps com
 
 ## M3E Component Map
 
-This inventory was checked against the exports and Custom Elements Manifest published in `@m3e/web@2.15.1` on npm, as of 2026-12-20. Check the installed package's exports, CEM, and docs before implementation.
+This inventory reflects `@m3e/web@2.18.0` (released 2026-12-30, checked on 2026-12-31). Capabilities include `masked field`, `secret`, `loading-indicator` support on `button`/`icon-button`, `option` icons in selects and chips, expressive appearance on `form-field` and ready-made fields, explicit line counts and exposed button parts on `list`, configurable `bottom-sheet` hide thresholds, `calendar` accessible range/special-date descriptions, and library-wide i18n/bidi support (`@m3e/i18n`). Check the installed package's exports, CEM, and docs for exact tag names and subpath imports before implementation.
 
 | Category | Material pattern | M3E module to check | Design use |
 |---|---|---|---|
